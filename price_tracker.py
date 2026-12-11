@@ -20,6 +20,23 @@ Comenzi:
 
 Pentru verificare automata, ruleaza `check` periodic (cron / Task Scheduler).
 """
+
+# ---------------------------------------------------------------- impartirea muncii
+# Proiect de echipa. Cine ce parte a facut:
+#   Iliescu Ioana Melisa - descarcarea paginilor si regulile: sesiunea curl_cffi,
+#                          header-ele, robots.txt, pauza de 2 secunde, oprirea la
+#                          CAPTCHA (Blocked, allowed_by_robots, fetch), comanda discover
+#                          si meniul de comenzi (main).
+#   Sommer Miruna Maria  - extragerea pretului: JSON-LD, selectorii CSS pe site si
+#                          generici, formatul eMAG cu <sup>, parse_price; plus rularea
+#                          programului 2-10 decembrie si publicarea pe GitHub.
+#   Manea Monica         - lista de produse si istoricul: watchlist.json,
+#                          price_history.jsonl, comenzile add, remove si check
+#                          (comparare si alerta).
+#   Iacob Andra          - rezultatele si programarea: comenzile history, export (CSV)
+#                          si report (raport.html cu grafice), fisierele .bat si .vbs
+#                          pentru Task Scheduler.
+#   Raportul si prezentarea: toata echipa.
 import argparse
 import csv
 import gzip
@@ -74,6 +91,7 @@ _robots_cache = {}
 
 
 # ---------------------------------------------------------------- descarcare
+# Facut de: Iliescu Ioana Melisa
 
 class Blocked(Exception):
     """Site-ul a blocat cererea (CAPTCHA / 403 / 429). Nu incercam sa ocolim."""
@@ -104,6 +122,7 @@ def fetch(url):
 
 
 # ---------------------------------------------------------------- extragere
+# Facut de: Sommer Miruna Maria
 
 def parse_price(text):
     """'£51.77' -> 51.77 ; '3.499,99 Lei' -> 3499.99 ; '1,299.00' -> 1299.0"""
@@ -173,6 +192,7 @@ def extract(url, html):
 
 
 # ---------------------------------------------------------------- date
+# Facut de: Manea Monica
 
 def load_watchlist():
     return json.loads(WATCHLIST.read_text(encoding="utf-8")) if WATCHLIST.exists() else []
@@ -204,6 +224,8 @@ def append_history(row):
 
 
 # ---------------------------------------------------------------- comenzi
+# Facut de: add, remove, check - Manea Monica; discover, main - Iliescu Ioana Melisa;
+#            history, export, report - Iacob Andra
 
 def cmd_add(args):
     urls = load_watchlist()
